@@ -1,11 +1,82 @@
-<div align="center">
+# Webpage Parser & Downloader
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A full-stack web application that allows users to fetch a webpage by URL and download its raw HTML and clean text versions.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **HTML Extraction**: Downloads the raw HTML source code of any webpage.
+- **Text Extraction**: Cleans up the webpage by removing scripts, styles, and media, leaving only the readable text content.
+- **Robust Fetching**: Handles redirects, timeouts, and avoids common bot-blocking mechanisms.
+- **Modern UI**: Built with React, Tailwind CSS, and Lucide icons.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Tech Stack
 
-</div>
+- **Frontend**: React 19, Vite, Tailwind CSS
+- **Backend**: Node.js, Express, Cheerio (for HTML parsing)
+- **Language**: TypeScript
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v22 or higher recommended)
+- npm
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd <repository-directory>
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Development
+
+To start the development server (which runs both the Express backend and the Vite frontend middleware):
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:3000`.
+
+### Production Build
+
+1. Build the frontend assets:
+   ```bash
+   npm run build
+   ```
+
+2. Start the production server:
+   ```bash
+   npm start
+   ```
+
+The server will serve the static files from the `dist` directory and handle API requests.
+
+## API Endpoints
+
+### `POST /api/parse`
+
+Parses a given URL and returns its title, raw HTML, and extracted text.
+
+**Request Body:**
+```json
+{
+  "url": "https://example.com"
+}
+```
+
+**Response:**
+```json
+{
+  "title": "Example Domain",
+  "html": "<!doctype html>\n<html>\n<head>\n    <title>Example Domain</title>\n...",
+  "text": "Example Domain\nThis domain is for use in illustrative examples in documents..."
+}
+```

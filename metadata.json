@@ -1,0 +1,5 @@
+{
+  "name": "Webpage Parser & Downloader",
+  "description": "A tool to fetch a webpage by URL and download its HTML and text versions.",
+  "requestFramePermissions": []
+}
